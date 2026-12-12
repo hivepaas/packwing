@@ -17,6 +17,7 @@ unsafe extern "C" {
     fn packwing_store_buy(id: *const c_char, context: *mut c_void, done: Done);
     fn packwing_store_restore(id: *const c_char, context: *mut c_void, done: Done);
     fn packwing_store_watch(id: *const c_char, context: *mut c_void, done: Done);
+    fn packwing_store_request_review();
 }
 
 /// The Swift code's statuses.
@@ -114,4 +115,9 @@ pub fn watch(id: &str, f: impl Fn(bool) + Send + Sync + 'static) {
     let context = Box::into_raw(Box::new(f)).cast::<c_void>();
     // SAFETY: the id lasts for the call (Swift copies it); the context is never freed.
     unsafe { packwing_store_watch(id.as_ptr(), context, changed) };
+}
+
+pub fn request_review() {
+    // SAFETY: it takes nothing, and only queues the prompt on the main thread.
+    unsafe { packwing_store_request_review() };
 }

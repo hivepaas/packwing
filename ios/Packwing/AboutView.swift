@@ -10,6 +10,8 @@ struct AboutView: View {
     private static let license = URL(string: "https://github.com/hivepaas/packwing/blob/main/LICENSE")!
     private static let issues = URL(string: "https://github.com/hivepaas/packwing/issues/new")!
     private static let releases = URL(string: "https://github.com/hivepaas/packwing/releases")!
+    /// Where the person writes a review in the App Store, when they choose to.
+    private static let writeReview = URL(string: "https://apps.apple.com/app/id6834744685?action=write-review")!
     /// The year in the copyright line.
     private static let year = "2026"
 
@@ -33,6 +35,8 @@ struct AboutView: View {
                 Text(tr("The App Store keeps packwing up to date."))
                     .font(.nunito(15, relativeTo: .subheadline))
                     .foregroundStyle(Tonal.muted)
+                linkRow(tr("Like packwing?"), tr("A rating in the App Store helps others find it"),
+                        tr("Rate packwing"), Self.writeReview)
             } header: {
                 Text(tr("Updates"))
             }

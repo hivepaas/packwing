@@ -4,6 +4,7 @@
 // and its answer, on a thread of its own; a text it passes lasts for that call alone.
 // Only a transaction the App Store signed (StoreKit's `.verified`) counts.
 
+import AppKit
 import Foundation
 import StoreKit
 
@@ -143,6 +144,21 @@ public func packwingStoreWatch(_ ids: UnsafePointer<CChar>, _ context: UnsafeMut
                 await transaction.finish()
             }
             tell(done, context, await holds(ids) ? .yes : .no)
+        }
+    }
+}
+
+/// Asks the person to rate packwing, with the App Store's own prompt: in the
+/// key window's view controller when it has one, else in a window of its own
+/// (packwing's windows have none). The App Store may show nothing: it keeps to
+/// a few times a year by itself, and says nothing back either way.
+@_cdecl("packwing_store_request_review")
+public func packwingStoreRequestReview() {
+    DispatchQueue.main.async {
+        if let controller = NSApp.keyWindow?.contentViewController {
+            AppStore.requestReview(in: controller)
+        } else {
+            SKStoreReviewController.requestReview()
         }
     }
 }

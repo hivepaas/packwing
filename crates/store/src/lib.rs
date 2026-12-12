@@ -115,6 +115,18 @@ pub fn watch(changed: impl Fn(bool) + Send + Sync + 'static) {
     let _ = changed;
 }
 
+/// Where the person writes a review of packwing in the Mac App Store, when
+/// they choose to.
+pub const WRITE_REVIEW: &str = "macappstore://apps.apple.com/app/id6834744685?action=write-review";
+
+/// Asks the person to rate packwing, with the App Store's own prompt, which
+/// may show nothing (it keeps to a few times a year) and says nothing back.
+/// Elsewhere, nothing happens.
+pub fn request_review() {
+    #[cfg(storekit)]
+    macos::request_review();
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

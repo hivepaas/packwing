@@ -109,6 +109,28 @@ A tag sends the package, so on a tag the job fails while the repository does
 not have the store's secrets. The GitHub release does not wait for it: its
 draft is made from the other jobs' files all the same.
 
+### Ratings
+
+The App Store's builds (the Mac's `app-store` feature, and the iPhone and iPad
+app) ask the person to rate packwing with the App Store's own prompt (StoreKit's
+`requestReview`; guideline 5.6.1 allows no prompt of our own before it). The
+rule is `packwing_core::review`, the same on every one:
+
+- a job **ends well** when it did what it was for: an archive made, extracted
+  or converted, a test that read everything; not one stopped, or that failed;
+- it asks once **5** jobs have ended well, on **3** different days, and the
+  first was **5** days ago or more: on the Mac as such a job ends, while the
+  window is the one in use; on the iPhone and iPad a moment after its screen
+  closes;
+- **once a version**, and not again within **120** days.
+
+The App Store may still show nothing (it keeps to three times in 365 days), and
+never says whether the person rated. What is counted is a file `review` beside
+the settings (the app's Application Support on iOS), on this device alone;
+nothing is sent. TestFlight never shows the prompt; a debug build shows it each
+time. *Settings › About* also has **Rate packwing**, which opens the App Store's
+page to write a review (`?action=write-review`), whenever the person wants.
+
 ## Making one
 
 1. **The version.** `version` under `[workspace.package]` in `Cargo.toml` is

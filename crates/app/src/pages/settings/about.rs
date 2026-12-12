@@ -125,10 +125,23 @@ impl About {
     /// Which channel this build is on, what a look found, and getting it.
     fn updates(&self, window: &Window, cx: &mut Context<Self>) -> Div {
         if packwing_update::STORE_BUILD {
-            return group().gap(ui(14.)).child(heading(
-                tr!("Updates"),
-                tr!("The App Store keeps packwing up to date."),
-            ));
+            return group()
+                .gap(ui(14.))
+                .child(heading(
+                    tr!("Updates"),
+                    tr!("The App Store keeps packwing up to date."),
+                ))
+                .child(
+                    div().flex().child(
+                        button(
+                            "about-rate",
+                            tr!("Rate packwing"),
+                            Fill::Outline,
+                            Size::Medium,
+                        )
+                        .on_click(|_, _, cx| cx.open_url(crate::store::WRITE_REVIEW)),
+                    ),
+                );
         }
         let u = self.updates.read(cx);
         let keys = u.has_keys();

@@ -41,6 +41,28 @@ pub enum Said {
 
 impl Global for Store {}
 
+/// Where the person writes a review of packwing, when they choose to
+/// (Settings › About).
+pub const WRITE_REVIEW: &str = packwing_store::WRITE_REVIEW;
+
+/// A job ended well (packwing_core::review): counted, and, when `may_ask`
+/// (the person is at the window), the App Store's prompt to rate packwing if
+/// they have used it a while and were not asked in this version. Only the App
+/// Store's build counts and asks.
+pub fn job_ended_well(may_ask: bool, cx: &App) {
+    if !cfg!(feature = "app-store") {
+        return;
+    }
+    let prefs = crate::prefs::prefs(cx);
+    let Some(folder) = prefs.folder() else {
+        return;
+    };
+    packwing_core::review::job_ended_well(folder);
+    if may_ask && packwing_core::review::ask_now(folder, env!("CARGO_PKG_VERSION")) {
+        packwing_store::request_review();
+    }
+}
+
 /// This build sells Pro in the App Store: its own, or a test's.
 pub fn there() -> bool {
     #[cfg(all(test, feature = "test-hooks"))]

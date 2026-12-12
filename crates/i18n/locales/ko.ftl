@@ -1813,6 +1813,9 @@ t483075a5 = 업데이트
 # The App Store keeps packwing up to date.
 tbc30b02e = App Store에서 packwing을 최신 상태로 유지합니다.
 
+# Rate packwing
+td7570cab = packwing 평가하기
+
 # This is a beta: you are told of newer betas, and of the release that follows them.
 t1d6a96bc = 베타 버전입니다: 새 베타 버전과 그 뒤에 나오는 정식 버전의 알림을 받습니다.
 
@@ -3201,6 +3204,12 @@ te0a63e12 = 사용자
 
 # Password or app token
 t1c18cb9b = 비밀번호 또는 앱 토큰
+
+# Like packwing?
+t3c392e61 = packwing이 마음에 드시나요?
+
+# A rating in the App Store helps others find it
+t6c204010 = App Store 평가는 다른 사람들이 찾는 데 도움이 됩니다
 
 # This archive is not where it was any more.
 t4d0917ba = 이 압축 파일이 더 이상 원래 위치에 없습니다.

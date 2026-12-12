@@ -1813,6 +1813,9 @@ t483075a5 = 更新
 # The App Store keeps packwing up to date.
 tbc30b02e = App Store 会让 packwing 保持最新。
 
+# Rate packwing
+td7570cab = 为 packwing 评分
+
 # This is a beta: you are told of newer betas, and of the release that follows them.
 t1d6a96bc = 这是测试版：会通知你更新的测试版，以及其后的正式版。
 
@@ -3201,6 +3204,12 @@ te0a63e12 = 用户
 
 # Password or app token
 t1c18cb9b = 密码或应用令牌
+
+# Like packwing?
+t3c392e61 = 喜欢 packwing 吗？
+
+# A rating in the App Store helps others find it
+t6c204010 = 在 App Store 评分可以帮助其他人找到它
 
 # This archive is not where it was any more.
 t4d0917ba = 此压缩包已不在原来的位置。
