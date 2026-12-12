@@ -1903,6 +1903,9 @@ t483075a5 = Оновлення
 # The App Store keeps packwing up to date.
 tbc30b02e = App Store підтримує packwing в актуальному стані.
 
+# Rate packwing
+td7570cab = Оцінити packwing
+
 # This is a beta: you are told of newer betas, and of the release that follows them.
 t1d6a96bc = Це бета-версія: ви дізнаватиметеся про новіші бета-версії та про стабільну версію, що вийде після них.
 
@@ -3321,6 +3324,12 @@ te0a63e12 = Користувач
 
 # Password or app token
 t1c18cb9b = Пароль або токен застосунку
+
+# Like packwing?
+t3c392e61 = Подобається packwing?
+
+# A rating in the App Store helps others find it
+t6c204010 = Оцінка в App Store допомагає іншим його знайти
 
 # This archive is not where it was any more.
 t4d0917ba = Цього архіву вже немає там, де він був.

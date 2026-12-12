@@ -1813,6 +1813,9 @@ t483075a5 = Pembaruan
 # The App Store keeps packwing up to date.
 tbc30b02e = App Store menjaga packwing tetap mutakhir.
 
+# Rate packwing
+td7570cab = Beri nilai packwing
+
 # This is a beta: you are told of newer betas, and of the release that follows them.
 t1d6a96bc = Ini versi beta: Anda diberi tahu tentang beta yang lebih baru, dan rilis yang menyusulnya.
 
@@ -3210,6 +3213,12 @@ te0a63e12 = Pengguna
 
 # Password or app token
 t1c18cb9b = Kata sandi atau token aplikasi
+
+# Like packwing?
+t3c392e61 = Suka packwing?
+
+# A rating in the App Store helps others find it
+t6c204010 = Penilaian di App Store membantu orang lain menemukannya
 
 # This archive is not where it was any more.
 t4d0917ba = Arsip ini sudah tidak ada di tempatnya semula.

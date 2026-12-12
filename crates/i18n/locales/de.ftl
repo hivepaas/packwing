@@ -1843,6 +1843,9 @@ t483075a5 = Updates
 # The App Store keeps packwing up to date.
 tbc30b02e = Der App Store hält packwing auf dem neuesten Stand.
 
+# Rate packwing
+td7570cab = packwing bewerten
+
 # This is a beta: you are told of newer betas, and of the release that follows them.
 t1d6a96bc = Dies ist eine Beta: Du erfährst von neueren Betas und von der stabilen Version, die auf sie folgt.
 
@@ -3247,6 +3250,12 @@ te0a63e12 = Benutzer
 
 # Password or app token
 t1c18cb9b = Passwort oder App-Token
+
+# Like packwing?
+t3c392e61 = Gefällt dir packwing?
+
+# A rating in the App Store helps others find it
+t6c204010 = Eine Bewertung im App Store hilft anderen, es zu finden
 
 # This archive is not where it was any more.
 t4d0917ba = Dieses Archiv ist nicht mehr dort, wo es war.

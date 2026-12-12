@@ -71,6 +71,8 @@ final class RunningJob: Identifiable {
 
     func finish(_ end: State) {
         state = end
+        // Counted toward asking for a rating (RootView.jobScreenGone).
+        if case .done = end { jobEndedWell() }
         if case .done = end, progress.totalBytes > 0 {
             progress.bytes = progress.totalBytes
             progress.entries = progress.totalEntries

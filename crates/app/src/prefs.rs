@@ -257,6 +257,12 @@ fn default_file() -> Option<PathBuf> {
 }
 
 impl Prefs {
+    /// The folder the preferences are kept in: none when they are not (a
+    /// test's).
+    pub fn folder(&self) -> Option<&Path> {
+        self.file.as_deref()?.parent()
+    }
+
     /// What was kept, or the defaults; kept in the system's folder from now on.
     pub fn load() -> Prefs {
         let file = default_file();

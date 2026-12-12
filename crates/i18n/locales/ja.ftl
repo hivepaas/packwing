@@ -1813,6 +1813,9 @@ t483075a5 = アップデート
 # The App Store keeps packwing up to date.
 tbc30b02e = packwing は App Store で最新の状態に保たれます。
 
+# Rate packwing
+td7570cab = packwing を評価
+
 # This is a beta: you are told of newer betas, and of the release that follows them.
 t1d6a96bc = これはベータ版です：新しいベータ版と、それに続く安定版をお知らせします。
 
@@ -3201,6 +3204,12 @@ te0a63e12 = ユーザー
 
 # Password or app token
 t1c18cb9b = パスワードまたはアプリトークン
+
+# Like packwing?
+t3c392e61 = packwing を気に入りましたか？
+
+# A rating in the App Store helps others find it
+t6c204010 = App Store での評価は、ほかの人が見つける助けになります
 
 # This archive is not where it was any more.
 t4d0917ba = このアーカイブは、もう元の場所にありません。

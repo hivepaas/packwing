@@ -2187,7 +2187,15 @@ impl Workspace {
                     self.jobs.update(cx, |j, cx| j.wait_for(view, asked, cx));
                 }
             }
-            DialogEvent::Ended => self.tell_ended(view, shown, window, cx),
+            DialogEvent::Ended => {
+                // One that did what it was for may be the moment to ask for a
+                // rating in the App Store, while the person is at the window.
+                if matches!(view.read(cx).state(), State::Done(_) | State::Passed(..)) {
+                    let here = window.is_window_active() && !self.quitting;
+                    crate::store::job_ended_well(here, cx);
+                }
+                self.tell_ended(view, shown, window, cx)
+            }
             DialogEvent::Inside(copy) => {
                 over(self, cx);
                 let from = view.read(cx).job().work.first().map(|(s, _)| s.clone());

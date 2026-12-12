@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftUI
 
 @main
@@ -63,6 +64,7 @@ struct RootView: View {
     @Environment(AppModel.self) private var model
     @AppStorage("appearance") private var appearance = Appearance.system.rawValue
     @Environment(\.scenePhase) private var phase
+    @Environment(\.requestReview) private var requestReview
 
     var body: some View {
         @Bindable var model = model
@@ -99,7 +101,7 @@ struct RootView: View {
         } message: { failure in
             Text(failure)
         }
-        .fullScreenCover(isPresented: $model.showingJob) {
+        .fullScreenCover(isPresented: $model.showingJob, onDismiss: jobScreenGone) {
             if let job = model.job { JobScreen(job: job) }
         }
         .overlay(alignment: .bottom) {
@@ -115,6 +117,20 @@ struct RootView: View {
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
         .animation(.default, value: model.opening)
+    }
+
+    /// A job's screen closed after it did what it was for: when the core says
+    /// now is the moment (packwing_core::review), the App Store's prompt to
+    /// rate packwing, a moment after. The App Store may still show nothing; it
+    /// keeps to three times a year by itself.
+    private func jobScreenGone() {
+        guard case .done = model.job?.state else { return }
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        guard askForReview(version: version) else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1))
+            requestReview()
+        }
     }
 }
 

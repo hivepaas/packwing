@@ -124,12 +124,35 @@ impl From<Error> for MobileError {
     }
 }
 
+/// The app's Application Support, as `start` was given it.
+static SUPPORT_FOLDER: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+
+/// A job ended well (an archive made or extracted, a test that read
+/// everything): counted toward asking for a rating (packwing_core::review).
+#[uniffi::export]
+pub fn job_ended_well() {
+    if let Some(folder) = SUPPORT_FOLDER.get() {
+        packwing_core::review::job_ended_well(folder);
+    }
+}
+
+/// Whether now is the moment to ask for a rating in the App Store, in
+/// `version` (the app's): if so, it is taken as asked, and the App Store's own
+/// prompt is shown.
+#[uniffi::export]
+pub fn ask_for_review(version: String) -> bool {
+    SUPPORT_FOLDER
+        .get()
+        .is_some_and(|folder| packwing_core::review::ask_now(folder, &version))
+}
+
 /// Gets packwing ready, once, as the app starts: speaks `language` (a tag;
 /// none for the system's), and keeps in `support_folder` (the app's
 /// Application Support) the journal of extractions, so that what one left
 /// when the app was ended is cleaned up the next time.
 #[uniffi::export]
 pub fn start(support_folder: String, language: Option<String>) {
+    let _ = SUPPORT_FOLDER.set(PathBuf::from(&support_folder));
     packwing_i18n::set_language(language.as_deref());
     packwing_core::clean_opened_files();
     packwing_core::keep_journal_in(PathBuf::from(&support_folder));

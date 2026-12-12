@@ -27,6 +27,7 @@ mod mark;
 pub mod memory;
 mod passphrase;
 mod rar;
+pub mod review;
 mod sfx;
 mod sign;
 mod source;
